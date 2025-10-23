@@ -1,0 +1,47 @@
+@model IEnumerable<ControlEventosMVC_2948012023.Models.Evento>
+@{
+    ViewBag.Title = "Lista de Inscripciones a Eventos";
+}
+<h2>@ViewBag.Title</h2>
+
+<p>
+    @Html.ActionLink("Crear nueva inscripción", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+@using (Html.BeginForm("Index", "Eventos", FormMethod.Get))
+{
+    <div class="form-inline">
+        <input type="text" name="buscaNombre" value="@ViewBag.Filtro" class="form-control" placeholder="Filtrar por nombre..." />
+        <button type="submit" class="btn btn-default">Filtrar</button>
+    </div>
+}
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Carné</th>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Lugar</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Carne</td>
+                <td>@item.Nombre</td>
+                <td>@item.Fecha.ToShortDateString()</td>
+                <td>@item.Lugar</td>
+                <td>@item.Email</td>
+                <td>
+                    @Html.ActionLink("Detalles", "Details", new { id = item.Carne }, new { @class = "btn btn-info btn-sm" }) |
+                    @Html.ActionLink("Editar", "Edit", new { id = item.Carne }, new { @class = "btn btn-warning btn-sm" }) |
+                    @Html.ActionLink("Borrar", "Delete", new { id = item.Carne }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

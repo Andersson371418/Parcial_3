@@ -1,0 +1,24 @@
+@model ControlEventosMVC_2948012023.Models.Evento
+@{
+    ViewBag.Title = "Eliminar Inscripción";
+}
+<h2>@ViewBag.Title</h2>
+
+<h4>¿Está seguro que desea eliminar esta inscripción?</h4>
+<div>
+    <dl class="dl-horizontal">
+        <dt>Carné</dt><dd>@Model.Carne</dd>
+        <dt>Nombre</dt><dd>@Model.Nombre</dd>
+        <dt>Fecha</dt><dd>@Model.Fecha.ToShortDateString()</dd>
+        <dt>Lugar</dt><dd>@Model.Lugar</dd>
+        <dt>Email</dt><dd>@Model.Email</dd>
+    </dl>
+
+    @using (Html.BeginForm("DeleteConfirmed", "Eventos", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Carne)
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default" })
+    }
+</div>
